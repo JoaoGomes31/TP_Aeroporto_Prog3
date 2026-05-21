@@ -16,6 +16,12 @@ public class Aeroporto {
     private Pista pista2 = new Pista(2);
     private Pista pista3 = new Pista(3);
 
+    private int totalTempoAterrissagem = 0;
+    private int totalTempoDecolagem = 0;
+    private int totalAvioesAterrissagem = 0;
+    private int totalAvioesDecolagem = 0;
+    private int avioesSemCombustivel = 0;
+
     // RANDOM
     private Random random = new Random();
 
@@ -97,6 +103,11 @@ public class Aeroporto {
             if (aviao != null) {
 
                 pista1.pousar(aviao);
+                totalTempoAterrissagem += aviao.getTempo_espera();
+                totalAvioesAterrissagem++;
+                if (aviao.getAterrissagem() && aviao.getCombustivel() <= 0) {
+                    avioesSemCombustivel++;
+                }
                 pista1.liberarPista();
             }
         }
@@ -115,22 +126,6 @@ public class Aeroporto {
 
     // REALIZAR DECOLAGENS
     public void realizarDecolagens() {
-        System.out.println("Entrou no realizarDecolagens");
-        System.out.println(
-        "Fila 1: " + filaDecolagem1.tamanho()
-    );
-
-    System.out.println(
-        "Fila 2: " + filaDecolagem2.tamanho()
-    );
-
-    System.out.println(
-        "Fila 3: " + filaDecolagem3.tamanho()
-    );
-
-    System.out.println(
-        "Pista 3 ocupada? " + pista3.temAviao()
-    );
 
     if (!pista3.temAviao()) {
 
@@ -150,16 +145,25 @@ public class Aeroporto {
         }
 
         if (aviao != null) {
-
-              System.out.println(
-                "Avião escolhido: " + aviao.getId()
-            );
-
             pista3.decolar(aviao);
+            totalTempoDecolagem += aviao.getTempo_espera();
+            totalAvioesDecolagem++;
 
             pista3.liberarPista();
         }
     }
+}
+    public void aumentarTempoEspera() {
+
+    filaAterrissagem1.aumentarTempoEspera();
+
+    filaAterrissagem2.aumentarTempoEspera();
+
+    filaDecolagem1.aumentarTempoEspera();
+
+    filaDecolagem2.aumentarTempoEspera();
+
+    filaDecolagem3.aumentarTempoEspera();
 }
     // REDUZIR COMBUSTÍVEL
     public void reduzirCombustivel() {
@@ -186,6 +190,16 @@ public class Aeroporto {
 
         System.out.println("\nFila Decolagem 3:");
         filaDecolagem3.mostrarFila();
+        System.out.println("\nTempo médio de aterrissagem:");
+
+        if (totalAvioesAterrissagem > 0) {
+            System.out.println(totalTempoAterrissagem / totalAvioesAterrissagem);
+        }
+        System.out.println("\nTempo médio de decolagem:");
+        if (totalAvioesDecolagem > 0) {
+            System.out.println(totalTempoDecolagem /totalAvioesDecolagem);
+        }
+        System.out.println("\nAviões sem combustível: " + avioesSemCombustivel);
     }
 
      public void simular(int tempo) {
@@ -197,6 +211,8 @@ public class Aeroporto {
             System.out.println("====================");
 
             gerarAvioes();
+
+            aumentarTempoEspera();
 
             reduzirCombustivel();
 

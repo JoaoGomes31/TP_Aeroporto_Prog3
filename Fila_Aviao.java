@@ -46,6 +46,13 @@ public class Fila_Aviao {
         );
     }
 }
+    public void aumentarTempoEspera() {
+
+        for (int i = inicio; i < fim; i++) {
+            fila[i].setTempo_espera(fila[i].getTempo_espera() + 1);
+        }
+    }
+    
 
     // TAMANHO DA FILA
     public int tamanho() {
